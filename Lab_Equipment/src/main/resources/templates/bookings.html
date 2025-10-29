@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - Lab Equipment System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">Lab Equipment Management</a>
+            <ul class="nav-links">
+                <li><a class="nav-link" href="/equipment">Equipment</a></li>
+                <li><a class="nav-link active" href="/bookings">Bookings</a></li>
+                <li><a class="nav-link" href="/users">Users</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Booking Management</h2>
+        
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        
+        <div class="form-section">
+            <h3>Create New Booking</h3>
+            <form th:action="@{/bookings/add}" method="post" th:object="${newBooking}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Equipment:</label>
+                        <select name="equipmentId" required>
+                            <option value="">Select Equipment</option>
+                            <option th:each="equipment : ${equipmentList}" 
+                                    th:value="${equipment.id}" 
+                                    th:text="${equipment.name} + ' (' + ${equipment.category} + ')'">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>User:</label>
+                        <select name="userId" required>
+                            <option value="">Select User</option>
+                            <option th:each="user : ${userList}" 
+                                    th:value="${user.id}" 
+                                    th:text="${user.fullName} + ' (' + ${user.username} + ')'">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Time:</label>
+                        <input type="datetime-local" name="startTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Time:</label>
+                        <input type="datetime-local" name="endTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Purpose:</label>
+                    <input type="text" name="purpose" placeholder="Purpose of booking">
+                </div>
+                <div class="form-group">
+                    <label>Notes:</label>
+                    <textarea name="notes" placeholder="Additional notes"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Booking</button>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <h3>Booking List</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Equipment</th>
+                        <th>User</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Status</th>
+                        <th>Purpose</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="booking : ${bookingList}">
+                        <td th:text="${booking.id}"></td>
+                        <td th:text="${booking.equipment.name}"></td>
+                        <td th:text="${booking.user.fullName}"></td>
+                        <td th:text="${#temporals.format(booking.startTime, 'yyyy-MM-dd HH:mm')}"></td>
+                        <td th:text="${#temporals.format(booking.endTime, 'yyyy-MM-dd HH:mm')}"></td>
+                        <td>
+                            <span th:class="'badge ' + ${booking.status.name().toLowerCase()}" 
+                                  th:text="${booking.status}"></span>
+                        </td>
+                        <td th:text="${booking.purpose ?: '-'}"></td>
+                        <td>
+                            <form th:action="@{/bookings/delete/{id}(id=${booking.id})}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm" 
+                                        onclick="return confirm('Are you sure?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(bookingList)}">
+                        <td colspan="8" class="text-center">No bookings found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

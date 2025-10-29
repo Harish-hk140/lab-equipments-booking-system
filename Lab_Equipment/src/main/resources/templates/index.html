@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Equipment Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">Lab Equipment Management</a>
+            <ul class="nav-links">
+                <li><a class="nav-link" href="/equipment">Equipment</a></li>
+                <li><a class="nav-link" href="/bookings">Bookings</a></li>
+                <li><a class="nav-link" href="/users">Users</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1>Welcome to Lab Equipment Management System</h1>
+            <p>Manage your laboratory equipment efficiently</p>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Equipment Management</h3>
+                    <p>View and manage laboratory equipment inventory.</p>
+                    <a href="/equipment" class="btn btn-primary">Go to Equipment</a>
+                </div>
+                <div class="card">
+                    <h3>Bookings</h3>
+                    <p>Manage equipment bookings and schedules.</p>
+                    <a href="/bookings" class="btn btn-primary">Go to Bookings</a>
+                </div>
+                <div class="card">
+                    <h3>User Management</h3>
+                    <p>Manage system users and their roles.</p>
+                    <a href="/users" class="btn btn-primary">Go to Users</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

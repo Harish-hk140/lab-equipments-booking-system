@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Lab Equipment System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">Lab Equipment Management</a>
+            <ul class="nav-links">
+                <li><a class="nav-link" href="/equipment">Equipment</a></li>
+                <li><a class="nav-link" href="/bookings">Bookings</a></li>
+                <li><a class="nav-link active" href="/users">Users</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>User Management</h2>
+        
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        
+        <div class="form-section">
+            <h3>Add New User</h3>
+            <form th:action="@{/users/add}" method="post" th:object="${newUser}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" th:field="*{username}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" th:field="*{fullName}" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" th:field="*{email}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number:</label>
+                        <input type="tel" th:field="*{phoneNumber}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Department:</label>
+                        <input type="text" th:field="*{department}">
+                    </div>
+                    <div class="form-group">
+                        <label>Role:</label>
+                        <select th:field="*{role}">
+                            <option value="USER">User</option>
+                            <option value="MANAGER">Manager</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add User</button>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <h3>User List</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${userList}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.username}"></td>
+                        <td th:text="${user.fullName}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.department ?: '-'}"></td>
+                        <td>
+                            <span th:class="'badge ' + ${user.role.name().toLowerCase()}" 
+                                  th:text="${user.role}"></span>
+                        </td>
+                        <td th:text="${user.phoneNumber ?: '-'}"></td>
+                        <td>
+                            <form th:action="@{/users/delete/{id}(id=${user.id})}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm" 
+                                        onclick="return confirm('Are you sure?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(userList)}">
+                        <td colspan="8" class="text-center">No users found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
